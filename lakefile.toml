@@ -1,0 +1,32 @@
+name = "normsAndGameTheory"
+version = "0.1.0"
+defaultTargets = ["NormsAndGameTheory"]
+requiresModuleSystem = true
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "metatheory"
+git = "https://github.com/elazarg/normative-metatheory.git"
+rev = "059644cc59c865079386fc1057a643f61a4a33cb"
+
+[[require]]
+name = "GameTheory"
+git = "https://github.com/elazarg/GameTheory"
+rev = "v4.37.0"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib"
+rev = "2624f72f0df653a518a716ad2596a03c80d89e22"
+
+# Use one Mathlib revision for the selected modules from all three libraries.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "NormsAndGameTheory"
