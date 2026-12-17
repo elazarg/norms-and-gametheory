@@ -49,8 +49,8 @@ theorem greatest_eq_maximizers (R : Normative.Ranking X) (M : Set X) :
 variable {ι : Type*} {sig : GameSignature ι}
 
 /-- Use the same actions and payoffs, exchanging the two payoff arguments. -/
-def strategicGame (u : Profile sig → ι → ℝ) :
-    MathEconLib.GameTheory.StrategicGame ι sig.Strategy ℝ :=
+def strategicGame {V : Type*} (u : Profile sig → ι → V) :
+    MathEconLib.GameTheory.StrategicGame ι sig.Strategy V :=
   ⟨fun i x => u x i⟩
 
 variable [DecidableEq ι]

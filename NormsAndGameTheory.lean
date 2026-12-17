@@ -2,3 +2,10 @@ module
 
 public import NormsAndGameTheory.JointGuidance
 public import NormsAndGameTheory.MathEcon
+public import NormsAndGameTheory.Deviations
+public import NormsAndGameTheory.Menus
+public import NormsAndGameTheory.Representation
+public import NormsAndGameTheory.JointRanking
+public import NormsAndGameTheory.Permission
+public import NormsAndGameTheory.Standards
+public import NormsAndGameTheory.Examples
