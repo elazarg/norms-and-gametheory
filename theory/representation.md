@@ -17,7 +17,7 @@ $$
 C(M)=\lbrace x\in M\mid \forall y\in M,\ xRy\rbrace.
 $$
 
-Contraction gives the pair tests. For the converse, take the union of the pairs containing $x$ and each rival, including $x$ itself. This is the [pair theorem for guidance](https://github.com/elazarg/normative-metatheory/blob/059644cc59c865079386fc1057a643f61a4a33cb/Normative/Guidance.lean).
+Contraction gives the pair tests. For the converse, take the union of the pairs containing $x$ and each rival, including $x$ itself. This is the [pair theorem for guidance](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/Normative/Guidance.lean).
 
 **Abstract equilibrium problems.** MathEconLib allows an arbitrary set of states, a validity condition for incumbents and, for each possible deviator, a relation describing possible moves. On a menu restrict both incumbents and targets to that menu. An equilibrium must be valid and every deviator must weakly prefer the incumbent to every available target of their own moves.
 
@@ -71,7 +71,7 @@ This equivalence preserves ties as well. With only the full menu observed, even 
 
 ## A ranking of the whole group
 
-A common payoff still leaves each player able to change only one action. The group, in contrast, can compare a profile with every member of a menu. Two tests describe the difference for real payoffs.
+A common payoff still leaves each player able to change only one action. The group, in contrast, can compare a profile with every member of a menu. Two [general tests for choice by a ranking](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/research/models.md#canonical-representatives) describe the difference for real payoffs.
 
 - A single preorder selects the equilibria as its **greatest** elements on every menu exactly when $R$ is transitive on the entire profile space. The pair choices force that preorder to be $R$.
 - A single preorder selects them as its **maximal** elements exactly when the profitable unilateral move relation is transitive. A move $x\to y$ in this relation is precisely a failure of $xRy$. Such failures must be the strict improvements of the group preorder. Conversely, a transitive improvement relation is irreflexive here, so adding equality gives the required preorder with better profiles ranked higher.

@@ -26,7 +26,7 @@ The count is a natural number, so a minimum exists even for infinite action sets
 
 A **strict equilibrium** requires a loss from every genuine unilateral change. In this construction the strict equilibria are the isolated members of $P$, those that have no other member one unilateral change away. In any game a strict equilibrium cannot be one move away from even a weak Nash equilibrium. The same player can reverse the move and strictly gain.
 
-Consequently a nonempty set is exactly the set of strict equilibria of some game on these actions if and only if all its members are isolated. This develops the [joint guidance argument](https://github.com/elazarg/normative-metatheory/blob/059644cc59c865079386fc1057a643f61a4a33cb/research/comparison.md#the-strict-equilibrium-test). See [`exists_common_payoff` and `strict_implementation_iff`](../NormsAndGameTheory/JointGuidance.lean).
+Consequently a nonempty set is exactly the set of strict equilibria of some game on these actions if and only if all its members are isolated. This develops the [joint guidance argument](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/research/comparison.md#the-strict-equilibrium-test). See [`exists_common_payoff` and `strict_implementation_iff`](../NormsAndGameTheory/JointGuidance.lean).
 
 ## A fixed game under changing restrictions
 
@@ -45,7 +45,7 @@ The first row means Nash on $X$, as do the incumbent tests in the next two rows.
 
 For product menus the smallest such menu is $\prod_i\lbrace x_i,y_i\rbrace$. A player can switch to their own coordinate of $y$. The result may still be prohibited. For joint menus the smallest menu is $\lbrace x,y\rbrace$, so the move must reach $y$ itself. In the last row every singleton supports its only profile. Universal permission follows. Testing each unilateral pair in both directions forces a tie. These conditions plainly suffice.
 
-See [`agrees_iff_smallest`, `feasible_products_iff`, `feasible_menus_iff` and `all_menus_iff`](../NormsAndGameTheory/Permission.lean).
+This argument applies the [smallest-menu test](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/research/models.md#agreement-when-compliance-is-possible) for any rule satisfying contraction. The [general proof in Lean](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/Normative/Guidance.lean) is `Guidance.agrees_iff_smallest`. The game-specific results are [`feasible_products_iff`, `feasible_menus_iff` and `all_menus_iff`](../NormsAndGameTheory/Permission.lean).
 
 **Free payoffs on all joint menus admitting compliance.** A game exists exactly when every prohibited profile is one unilateral change away from every permitted profile. Necessity follows from the third row. For sufficiency give everyone 1 on $P$ and 0 elsewhere. See [`feasible_implementation_iff`](../NormsAndGameTheory/Permission.lean).
 

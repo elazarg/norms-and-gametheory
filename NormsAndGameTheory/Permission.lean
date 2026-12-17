@@ -14,40 +14,7 @@ one permissible profile admit a more informative comparison than all menus.
 
 namespace NormsAndGameTheory
 open GameTheory Normative
-
-variable {S : Type*}
-
-/-- Compare the answers only when at least one permitted option is available. -/
-def AgreesWhereFeasible (C : Guidance S) (P : Set S) (menus : Set (Set S)) : Prop :=
-  ∀ M ∈ menus, (M ∩ P).Nonempty → C.choose M = M ∩ P
-
-/-- For a choice rule satisfying contraction, one checks permitted acts on
-the largest menu and excluded acts on the smallest relevant menus. -/
-theorem agrees_iff_smallest {C : Guidance S} (hc : C.Contracts) (P : Set S)
-    (menus : Set (Set S)) (top : Set.univ ∈ menus) (hull : S → S → Set S)
-    (mem : ∀ x y, hull x y ∈ menus)
-    (contains : ∀ x y, x ∈ hull x y ∧ y ∈ hull x y)
-    (least : ∀ M ∈ menus, ∀ x ∈ M, ∀ y ∈ M, hull x y ⊆ M) :
-    AgreesWhereFeasible C P menus ↔
-      P ⊆ C.choose Set.univ ∧ ∀ x ∉ P, ∀ y ∈ P, x ∉ C.choose (hull x y) := by
-  constructor
-  · intro h
-    constructor
-    · intro y hy
-      rw [h _ top ⟨y, Set.mem_univ _, hy⟩]
-      exact ⟨Set.mem_univ _, hy⟩
-    · intro x hx y hy
-      rw [h _ (mem x y) ⟨y, (contains x y).2, hy⟩]
-      exact fun hxy => hx hxy.2
-  · rintro ⟨best, exclude⟩ M hm ⟨y, hmy, hy⟩
-    ext x
-    constructor
-    · intro hx
-      have hmx := C.subset M hx
-      refine ⟨hmx, ?_⟩
-      by_contra bad
-      exact exclude x bad y hy (hc (least M hm x hmx y hmy) (contains x y).1 hx)
-    · exact fun hx => hc (Set.subset_univ M) hx.1 (best hx.2)
+open Normative.Guidance (survives AgreesWhereFeasible)
 
 variable {ι : Type*} {sig : GameSignature ι} [DecidableEq ι]
 variable (u : Profile sig → ι → ℝ) (P : Set (Profile sig))
@@ -95,13 +62,10 @@ theorem feasible_menus_iff :
     AgreesWhereFeasible (nashChoice u) P Set.univ ↔
       P ⊆ (nashChoice u).choose Set.univ ∧
         ∀ x ∉ P, ∀ y ∈ P, ∃ i, Profile.update x i (y i) = y ∧ u x i < u y i := by
-  rw [agrees_iff_smallest (nash_pairwise u).1 P Set.univ (Set.mem_univ _)
-    (fun x y => {x, y}) (fun _ _ => Set.mem_univ _) (by simp)
-    (fun _ _ _ hx _ hy => Set.pair_subset hx hy)]
+  rw [Guidance.agrees_iff_pairs (nash_pairwise u).1 P]
   refine and_congr_right fun _ => ?_
   refine forall_congr' fun x => imp_congr_right fun _ =>
     forall_congr' fun y => imp_congr_right fun _ => ?_
-  change ¬ survives (nashChoice u) x y ↔ _
   constructor
   · intro no
     by_cases reach : ∃ i a, Profile.update x i a = y
@@ -190,7 +154,7 @@ theorem feasible_products_iff :
     rcases hz i with h | h
     · rw [h]; exact hx i
     · rw [h]; exact hy i
-  rw [agrees_iff_smallest (nash_pairwise u).1 P _ top box mem (by simp [box]) least]
+  rw [Guidance.agrees_iff_smallest (nash_pairwise u).1 P _ top box mem (by simp [box]) least]
   refine and_congr_right fun _ => ?_
   refine forall_congr' fun x => imp_congr_right fun _ =>
     forall_congr' fun y => imp_congr_right fun _ => ?_

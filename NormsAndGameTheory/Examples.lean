@@ -11,6 +11,7 @@ noncomputable section
 
 namespace NormsAndGameTheory.Couriers
 open GameTheory
+open Normative.Guidance (survives AgreesWhereFeasible)
 
 abbrev gates : GameSignature Bool := ⟨fun _ => Bool, Unit⟩
 abbrev point (a b : Bool) : Profile gates := fun i => if i then b else a

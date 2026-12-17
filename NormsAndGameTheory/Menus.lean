@@ -15,6 +15,7 @@ For product menus this is exactly Nash in the game with restricted actions.
 
 namespace NormsAndGameTheory
 open GameTheory Normative
+open Normative.Guidance (survives)
 
 variable {ι : Type*} {sig : GameSignature ι} [DecidableEq ι]
 variable {V : Type*} [Preorder V] (u : Profile sig → ι → V)
@@ -77,7 +78,7 @@ theorem product_iff_nash (B : ∀ i, Set (sig.Strategy i)) (x : ∀ i, B i) :
     exact hb
 
 theorem nash_pairwise : (nashChoice u).Contracts ∧ (nashChoice u).Expands :=
-  (Guidance.pairwise_iff _).mp ⟨_, equilibria_pairwise _⟩
+  equilibrium_conditions (strategicGame u).nashProblem
 
 /-- A genuinely different unilateral target identifies its deviator.
 If the target is unchanged, every player is indifferent. -/

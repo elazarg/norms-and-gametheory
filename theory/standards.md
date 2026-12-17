@@ -12,13 +12,13 @@ $$
 
 In the [first courier game](../README.md) suppose the club now requires $10$. The first courier would gain by switching to gate 0, so no full-menu equilibrium complies. If the club physically enforces both assignments, $10$ is the only feasible profile and is stable.
 
-**Equality test.** The two interventions agree on every menu exactly when each valid, permitted incumbent survives against every prohibited rival. Necessity follows by offering just that pair. Conversely, a permitted incumbent that survives within $P$ then passes the tests against all the removed rivals as well. See [`refine_eq_restrict_iff`](../NormsAndGameTheory/Deviations.lean) and [`blocking_changes_equilibrium`](../NormsAndGameTheory/Examples.lean).
+**Equality test.** The [general screening theorem](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/research/models.md#screening-and-restricting-a-menu) applies because each deviation can be tested separately. The two interventions agree on every menu exactly when each valid, permitted incumbent survives against every prohibited rival. Necessity follows by offering just that pair. Conversely, a permitted incumbent that survives within $P$ then passes the tests against all the removed rivals as well. See [`refine_eq_restrict_iff`](../NormsAndGameTheory/Deviations.lean) and [`blocking_changes_equilibrium`](../NormsAndGameTheory/Examples.lean).
 
 For a real-payoff game the test says that no unilateral departure from permission is profitable. Indifference at the boundary is allowed.
 
 ## One set of standards for value and permission
 
-The [normative scheme](https://github.com/elazarg/normative-metatheory/blob/059644cc59c865079386fc1057a643f61a4a33cb/theory/systems.md#joint-representation-of-rankings-permissions-and-recognition) ranks actions by the standards they violate. Violating a subset of the standards violated by another action counts as at least as good. A designated mandatory subset determines permission. Some standards may also confer authority to change what is in force.
+The [normative scheme](https://github.com/elazarg/normative-metatheory/blob/da6aba97cf33ceda7b2f09f0e73ff53efbb42f95/theory/systems.md#joint-representation-of-rankings-permissions-and-recognition) ranks actions by the standards they violate. Violating a subset of the standards violated by another action counts as at least as good. A designated mandatory subset determines permission. Some standards may also confer authority to change what is in force.
 
 To compare such a system with a game, take a profile $x$ as the situation. Hold the other players fixed. Player $i$ may choose $a$ exactly when $x[i\gets a]\in P$. This is a conditional permission. The model makes no assumption that the player can observe the others' choices.
 

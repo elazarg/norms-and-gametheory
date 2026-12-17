@@ -10,7 +10,7 @@ warningAsError = true
 [[require]]
 name = "metatheory"
 git = "https://github.com/elazarg/normative-metatheory.git"
-rev = "059644cc59c865079386fc1057a643f61a4a33cb"
+rev = "da6aba97cf33ceda7b2f09f0e73ff53efbb42f95"
 
 [[require]]
 name = "GameTheory"

@@ -14,14 +14,7 @@ can traverse. The difference is observable.
 
 namespace NormsAndGameTheory
 open GameTheory Normative
-
-variable {S : Type*}
-
-/-- Pair menus recover a reflexive comparison used for greatest choice. -/
-private theorem survives_pairwise {r : S → S → Prop} (hr : Rank.Reflexive r) (x y : S) :
-    survives (Guidance.pairwise r) x y ↔ r x y := by
-  change (_ ∈ _ ∧ ∀ z ∈ ({x, y} : Set S), r x z) ↔ _
-  simp [hr x]
+open Normative.Guidance (survives)
 
 variable {ι : Type*} {sig : GameSignature ι} [DecidableEq ι]
 variable (u : Profile sig → ι → ℝ)
@@ -56,60 +49,15 @@ when survival against one rival is transitive. -/
 theorem greatest_iff :
     (∃ R : Normative.Ranking (Profile sig), R.greatest = nashChoice u) ↔
       Rank.Transitive (survives (nashChoice u)) := by
-  constructor
-  · rintro ⟨R, h⟩ x y z
-    rw [← h]
-    simp only [Normative.Ranking.greatest, survives_pairwise (r := R.ge) R.refl]
-    exact R.trans
-  · intro ht
-    exact ⟨⟨_, self_survives u, fun {x y z} => ht x y z⟩,
-      (Guidance.eq_pairwise (nash_pairwise u).1 (nash_pairwise u).2).symm⟩
-
-private theorem maximal_pair (R : Normative.Ranking S) (x y : S) :
-    ¬ survives R.maximal x y ↔ R.ge y x ∧ ¬ R.ge x y := by
-  rw [Normative.Ranking.maximal, survives_pairwise (fun _ => id)]
-  exact not_imp
+  exact Guidance.greatest_iff (nash_pairwise u).1 (nash_pairwise u).2 (self_survives u)
 
 /-- A single preorder selects the equilibria as its maximal elements exactly
 when two successive profitable moves always admit a direct profitable move. -/
 theorem maximal_iff :
     (∃ R : Normative.Ranking (Profile sig), R.maximal = nashChoice u) ↔
       Rank.Transitive (ImprovingStep (profileForm sig) (euPreference u)) := by
-  constructor
-  · rintro ⟨R, h⟩ x y z
-    rw [improving_iff, improving_iff, improving_iff, ← h,
-      maximal_pair, maximal_pair, maximal_pair]
-    rintro ⟨hyx, bad⟩ ⟨hzy, _⟩
-    exact ⟨R.trans hzy hyx, fun hxz => bad (R.trans hxz hzy)⟩
-  · intro ht
-    let r := survives (nashChoice u)
-    have tr (x y z) (h : ¬ r x y) (k : ¬ r y z) : ¬ r x z :=
-      (improving_iff u x z).mp
-        (ht x y z ((improving_iff u x y).mpr h) ((improving_iff u y z).mpr k))
-    let R : Normative.Ranking (Profile sig) :=
-      { ge := fun x y => x = y ∨ ¬ r y x
-        refl := fun _ => .inl rfl
-        trans := by
-          rintro x y z (rfl | h) k
-          · exact k
-          rcases k with rfl | k
-          · exact .inr h
-          · exact .inr (tr _ _ _ k h) }
-    have comp (x y) : (R.ge y x → R.ge x y) ↔ r x y := by
-      constructor
-      · intro h
-        by_contra bad
-        rcases h (.inr bad) with e | k
-        · subst y; exact bad (self_survives u x)
-        · exact tr x y x bad k (self_survives u x)
-      · rintro h (e | k)
-        · exact .inl e.symm
-        · exact (k h).elim
-    refine ⟨R, ?_⟩
-    calc
-      R.maximal = Guidance.pairwise r :=
-        congrArg Guidance.pairwise (funext fun x => funext fun y => propext (comp x y))
-      _ = nashChoice u :=
-        (Guidance.eq_pairwise (nash_pairwise u).1 (nash_pairwise u).2).symm
+  rw [Guidance.maximal_iff (nash_pairwise u).1 (nash_pairwise u).2 (self_survives u)]
+  refine forall_congr' fun x => forall_congr' fun y => forall_congr' fun z => ?_
+  rw [improving_iff u x y, improving_iff u y z, improving_iff u x z]
 
 end NormsAndGameTheory

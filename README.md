@@ -1,6 +1,6 @@
 # Norms and game theory
 
-Two couriers choose between gates 0 and 1. A rule permits them to use different gates only if the first courier goes to gate 0. Write $10$ for the first courier at gate 1 and the second at gate 0. This is the only prohibited outcome.
+Two couriers each choose gate 0 or gate 1. They may use the same gate. If they split up, the first courier must use gate 0. A **profile** records the two choices in order. The only prohibited profile is $10$, with the first courier at gate 1 and the second at gate 0.
 
 Consider two ways the couriers might be paid. A pair of numbers gives the first and second couriers' payoffs. Each prefers a higher payment.
 
@@ -11,11 +11,11 @@ Consider two ways the couriers might be paid. A pair of numbers gives the first 
 | 10 | No | (0, 1) | (0, 0) |
 | 11 | Yes | (1, 1) | (1, 1) |
 
-In either game the pure Nash equilibria are exactly the permitted profiles. At $10$ the first courier can gain by switching gates. At every other profile both already get the highest payment.
+A profile is a **pure Nash equilibrium** if neither courier can increase their payment by switching gates alone. In either game the equilibria are exactly the permitted profiles. At $10$ the first courier can gain by switching gates. At every other profile both already get the highest payment.
 
 Now close gate 0 to the first courier. Only $10$ and $11$ remain available. In the first game the second courier gets 1 at either gate, so both profiles are equilibria. In the second game the second courier will gain by leaving $10$. Only $11$ remains an equilibrium. The rule still permits exactly $11$.
 
-**Even a complete list of equilibria can leave open whether incentives will continue to support a rule after one action becomes unavailable.** The games also differ in [whether one set of standards can explain both the permissions and the private rankings](theory/standards.md#one-set-of-standards-for-value-and-permission). The [example and its variations](NormsAndGameTheory/Examples.lean) are checked in Lean.
+The original list of equilibria leaves open whether incentives will continue to support the rule when one action becomes unavailable. The games also differ in [whether one set of standards can explain both the permissions and the private rankings](theory/standards.md#one-set-of-standards-for-value-and-permission). The [example and its variations](NormsAndGameTheory/Examples.lean) are checked in Lean.
 
 ## Three comparisons
 
@@ -37,13 +37,29 @@ For real payoffs on profiles, the two game libraries agree on pure Nash and stri
 
 ## Checking the proofs
 
-With Lean installed through Elan, run the following from this directory.
+The [chapters](theory/permissions.md) give the arguments in ordinary mathematical prose. To check the formal proofs, install [Lean through Elan](https://lean-lang.org/install/) and run
 
 ```sh
+git clone https://github.com/elazarg/norms-and-gametheory.git
+cd norms-and-gametheory
 lake exe cache get
 lake build
 ```
 
 The [manifest](lake-manifest.json) pins all three libraries. This project uses Lean and Mathlib 4.37.0. The pinned MathEconLib revision targets 4.36.0 upstream. The build checks the imported modules and their dependencies against 4.37.0.
 
-The [library entry point](NormsAndGameTheory.lean) imports the entire development. Each chapter links the relevant Lean modules and names the main theorems.
+The [library entry point](NormsAndGameTheory.lean) imports the entire development. For example, the following prints the statement of the opening example and the axioms used to prove the representation theorem for finite action sets.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import NormsAndGameTheory
+#check NormsAndGameTheory.Couriers.same_equilibria_different_generation
+#print axioms NormsAndGameTheory.nash_representation_iff
+LEAN
+```
+
+## Research and discussion
+
+The results so far concern pure equilibria and complete observations of which profiles are stable. An extension would start with partial observations, such as records of play that omit some stable profiles. Another would model how people learn a convention when several stable outcomes are available.
+
+[Discussions](https://github.com/elazarg/norms-and-gametheory/discussions) are open to examples, counterexamples and alternative interpretations. A small case with the available actions, the rule and the observed choices is particularly useful. For corrections to a proof or a passage, [open an issue](https://github.com/elazarg/norms-and-gametheory/issues/new).

@@ -15,12 +15,9 @@ condition separately tests incumbents. It need not limit deviations.
 namespace NormsAndGameTheory
 
 open MathEconLib.GameTheory Normative
+open Normative.Guidance (survives)
 
 variable {S I V : Type*}
-
-/-- An observable comparison. For distinct states this is survival against
-one rival. The diagonal records survival on a singleton. -/
-def survives (C : Guidance S) (x y : S) : Prop := x ∈ C.choose {x, y}
 
 /-- Restricting feasibility can remove deviations as well as incumbents. -/
 def restrictTo (G : EquilibriumProblem I S V) (M : Set S) : EquilibriumProblem I S V where
@@ -51,6 +48,9 @@ theorem equilibria_pairwise :
   rw [mem_equilibria]
   exact ⟨fun h => ⟨h.1, fun y hy => ⟨h.2.1, fun i => h.2.2 i y hy⟩⟩,
     fun h => ⟨h.1, (h.2 x h.1).1, fun i y hy => (h.2 y hy).2 i⟩⟩
+
+theorem equilibrium_conditions : (equilibria G).Contracts ∧ (equilibria G).Expands :=
+  (Guidance.pairwise_iff _).mp ⟨_, equilibria_pairwise G⟩
 
 /-- From all the choices one recovers validity and the comparison against
 each single target at valid states. The deviator's identity can be hidden. -/
@@ -85,34 +85,15 @@ permitted states. -/
 theorem refine_subset (P M : Set S) :
     (equilibria (G.refine (· ∈ P))).choose M ⊆ (equilibria G).choose (M ∩ P) := by
   rw [refine_choose]
-  exact fun _ h =>
-    ((Guidance.pairwise_iff _).mp ⟨_, equilibria_pairwise G⟩).1 Set.inter_subset_left
-      ⟨(equilibria G).subset M h.1, h.2⟩ h.1
+  exact Guidance.screen_subset (equilibrium_conditions G).1 P M
 
 /-- The two interventions agree for all menus precisely when no prohibited
 target can dislodge a permitted, valid incumbent by itself. -/
 theorem refine_eq_restrict_iff (P : Set S) :
     (∀ M, (equilibria (G.refine (· ∈ P))).choose M = (equilibria G).choose (M ∩ P)) ↔
     ∀ x ∈ P, G.valid x → ∀ y ∉ P, survives (equilibria G) x y := by
-  constructor
-  · intro h x hx hv y hy
-    have eq : ({x, y} : Set S) ∩ P = {x} := by
-      ext z
-      simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
-      grind
-    have e := h {x, y}
-    rw [eq, refine_choose] at e
-    exact ((Set.ext_iff.mp e x).mpr ((singleton_iff_valid G x).mpr hv)).1
-  · intro h M
-    apply Set.Subset.antisymm (refine_subset G P M)
-    rw [refine_choose]
-    intro x hx
-    obtain ⟨⟨hm, hp⟩, hv, best⟩ := (mem_equilibria G _ x).mp hx
-    refine ⟨(mem_equilibria G M x).mpr ⟨hm, hv, ?_⟩, hp⟩
-    intro i y hy
-    by_cases hpy : y ∈ P
-    · exact best i y ⟨hy, hpy⟩
-    · exact ((survives_equilibria G x y).mp (h x hp hv y hpy)).2 i
+  have ⟨hc, he⟩ := equilibrium_conditions G
+  simp only [refine_choose, Guidance.screen_eq_restrict_iff hc he, singleton_iff_valid]
 
 end Ordered
 

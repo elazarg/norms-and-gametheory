@@ -13,6 +13,7 @@ determine the player's ranking at that fixed profile of opponents.
 
 namespace NormsAndGameTheory
 open GameTheory Normative
+open Normative.Guidance (survives)
 
 variable {ι : Type*} {sig : GameSignature ι} [DecidableEq ι]
 
