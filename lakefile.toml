@@ -15,7 +15,7 @@ rev = "da6aba97cf33ceda7b2f09f0e73ff53efbb42f95"
 [[require]]
 name = "GameTheory"
 git = "https://github.com/elazarg/GameTheory"
-rev = "v4.37.0"
+rev = "v4.37.1"
 
 [[require]]
 name = "matheconlib"
@@ -26,7 +26,7 @@ rev = "2624f72f0df653a518a716ad2596a03c80d89e22"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.37.0"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "NormsAndGameTheory"
